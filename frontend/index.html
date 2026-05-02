@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keyword Listener</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Keyword Listener</h1>
+      <div class="controls">
+        <button id="toggle-btn" type="button">Start listening</button>
+        <span class="status" id="status">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Idle</span>
+        </span>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </header>
+
+    <section>
+      <h2>Mappings</h2>
+      <ul id="mappings-list" class="mappings"></ul>
+
+      <form id="add-form" class="add-form" enctype="multipart/form-data">
+        <h3>Add new mapping</h3>
+        <label>
+          Keyword
+          <input type="text" name="keyword" id="keyword-input" required maxlength="100" placeholder="e.g. hello" />
+        </label>
+        <label>
+          Sound (mp3, wav, ogg, m4a — max 10 MB)
+          <input type="file" name="sound" id="sound-input" accept=".mp3,.wav,.ogg,.m4a,audio/*" required />
+        </label>
+        <button type="submit">Add mapping</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Live transcript</h2>
+      <div id="transcript-current" class="transcript-current">
+        <span class="placeholder">Waiting for audio…</span>
+      </div>
+      <ul id="transcript-history" class="transcript-history"></ul>
+    </section>
+
+    <section>
+      <h2>Detection log</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
